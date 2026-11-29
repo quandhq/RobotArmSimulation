@@ -104,3 +104,10 @@ Ctrl+shift+P -> C/C++: Edit Configurations (JSON) -> .vscode/c_cpp_properties.js
     ],
     "version": 4
 }
+
+
+
+# RUN joint_state_publisher to dump angels, robot_state_publisher to calculate coordinate, foxglove_bridge to stream that coordinate to window
+ros2 run robot_state_publisher robot_state_publisher --ros-args -p robot_description:="$(cat <path_to>/humanoid_arm.urdf)"
+ros2 run robot_state_publisher robot_state_publisher --ros-args -p robot_description:="$(cat <path_to>/humanoid_arm.urdf)"
+ros2 run joint_state_publisher joint_state_publisher
