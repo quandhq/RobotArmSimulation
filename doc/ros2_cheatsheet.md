@@ -108,6 +108,10 @@ Ctrl+shift+P -> C/C++: Edit Configurations (JSON) -> .vscode/c_cpp_properties.js
 
 
 # RUN joint_state_publisher to dump angels, robot_state_publisher to calculate coordinate, foxglove_bridge to stream that coordinate to window
-ros2 run robot_state_publisher robot_state_publisher --ros-args -p robot_description:="$(cat <path_to>/humanoid_arm.urdf)"
-ros2 run robot_state_publisher robot_state_publisher --ros-args -p robot_description:="$(cat <path_to>/humanoid_arm.urdf)"
+ros2 launch foxglove_bridge foxglove_bridge_launch.xml
+ros2 run robot_state_publisher robot_state_publisher --ros-args -p robot_description:="$(cat /home/quan/Desktop/Git/RobotArmSimulation/ros2_ws/src/my_robot_kinematics/urdf/humanoid_arm.urdf)"
 ros2 run joint_state_publisher joint_state_publisher
+
+
+# PUBLISH NEW ANGLES TO TOPIC /joint_states so that foxglove can get them and draw the new pose of the robot
+ros2 topic pub -r 10 /joint_states sensor_msgs/msg/JointState "{header: {stamp: now}, name: [shoulder_yaw_joint, shoulder_pitch_joint, shoulder_roll_joint, elbow_pitch_joint, wrist_yaw_joint, wrist_pitch_joint, wrist_roll_joint], position: [0.0, 0.0, 0.0, -1.57, 0.0, 0.0, 0.0]}"
