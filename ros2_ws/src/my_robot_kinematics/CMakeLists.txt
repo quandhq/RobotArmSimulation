@@ -16,12 +16,10 @@ add_library(kinematics_engine SHARED
   src/ur5_kinematics.cpp
 )
 
-# Explicitly point to the local include directory so the library can find its own headers
 target_include_directories(kinematics_engine PUBLIC
-  $
-  $
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
 )
-# Add a direct include path for internal compilation safety
 target_include_directories(kinematics_engine PRIVATE include)
 
 target_link_libraries(kinematics_engine PUBLIC Eigen3::Eigen)
@@ -39,7 +37,7 @@ target_link_libraries(ur5_node
     sensor_msgs::sensor_msgs__rosidl_typesupport_cpp
 )
 
-# 3. Install targets and headers for colcon workspace management
+# 3. Install targets, headers, and simulation assets
 install(TARGETS
   kinematics_engine
   ur5_node
@@ -48,6 +46,13 @@ install(TARGETS
 
 install(DIRECTORY include/
   DESTINATION include
+)
+
+install(DIRECTORY
+  urdf
+  config
+  launch
+  DESTINATION share/${PROJECT_NAME}
 )
 
 ament_package()
