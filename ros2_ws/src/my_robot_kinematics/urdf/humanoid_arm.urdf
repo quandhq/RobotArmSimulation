@@ -208,6 +208,7 @@
   <ros2_control name="GazeboSimSystem" type="system">
     <hardware>
       <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      <param name="position_proportional_gain">15.0</param>
     </hardware>
     <joint name="shoulder_yaw_joint">
       <command_interface name="position"/>
